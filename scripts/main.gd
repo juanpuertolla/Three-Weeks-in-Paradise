@@ -929,10 +929,11 @@ func create_room(room_id: int) -> void:
 	for room_name in room_ids:
 		if room_ids[room_name] == room_id:
 			if room_name == "bosque_frio" and menta_resuelta == true:
-				background_file = ("res://assets/backgrounds/bosque.png")
+				background_file = "res://assets/backgrounds/bosque.png"
+			elif room_name == "pozo":
+				background_file = "res://assets/backgrounds/pozo_eng.png"
 			else:
-				background_file = ("res://assets/backgrounds/" + room_name + ".png"
-				)
+				background_file = "res://assets/backgrounds/" + room_name + ".png"
 			break
 	var background := Sprite2D.new()
 	background.texture = load(background_file)
@@ -957,7 +958,9 @@ func create_room(room_id: int) -> void:
 	overlay_layer.add_child(marcador)
 	# OBJETOS SUPERPUESTOS Y PLATAFORMAS
 	var cocodrilo_original = capa2_layer.get_node_or_null("cocodrilo")
-	var sad_original = capa2_layer.get_node_or_null("sad")
+	var sad_original = capa2_layer.get_node_or_null(
+	"sad_es" if TranslationServer.get_locale().begins_with("es") else "sad"
+)
 	var vida_original = Sprite2D.new()
 	var can_original = capa2_layer.get_node_or_null("cangrejo_playa")
 	var arena_original = capa2_layer.get_node_or_null("arena")
@@ -1120,7 +1123,7 @@ func create_room(room_id: int) -> void:
 		liana2.position = Vector2(148,25)
 		overlay_layer.add_child(liana2)
 		var cartel := Sprite2D.new()
-		cartel.texture = load("res://assets/cartel.png")
+		cartel.texture = load("res://assets/cartel_eng.png")
 		cartel.position = Vector2(115.5,84.5)
 		overlay_layer.add_child(cartel)
 	if room_id == room_ids["choza"] && choza_sola_area_activa == true:
@@ -1192,7 +1195,7 @@ func create_room(room_id: int) -> void:
 				barrera.collision_mask = 0
 	if room_id == room_ids["entrada_tienda"]:
 		var cartel_tienda := Sprite2D.new()
-		cartel_tienda.texture = load("res://assets/cartel_tienda.png")
+		cartel_tienda.texture = load("res://assets/cartel_tienda_eng.png")
 		cartel_tienda.position = Vector2(80,76)
 		overlay_layer.add_child(cartel_tienda)
 	if room_id == room_ids["geiser"]:
@@ -1588,7 +1591,7 @@ func create_room_collisions(room_id: int) -> void:
 	if room_id == room_ids["hierba_alta"]:
 		create_enter_exit(Vector2(220, 114),Vector2(10, 10),room_ids["herreria"],"from_hierba_alta")
 		var cartel2 := Sprite2D.new()
-		cartel2.texture = load("res://assets/cartel.png")
+		cartel2.texture = load("res://assets/cartel_eng.png")
 		cartel2.position = Vector2(99.5,92.5)
 		overlay_layer.add_child(cartel2)
 		var hierba_alta := Sprite2D.new()
@@ -2695,7 +2698,7 @@ func create_room_collisions(room_id: int) -> void:
 				if  current_room_id == room_ids["wilma"]:
 					canibal_area_activa = false)
 		var cartel3 := Sprite2D.new()
-		cartel3.texture = load("res://assets/cartel.png")
+		cartel3.texture = load("res://assets/cartel_eng.png")
 		cartel3.position = Vector2(35.5,84.5)
 		overlay_layer.add_child(cartel3)
 		wilma1 = Sprite2D.new()

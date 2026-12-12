@@ -47,6 +47,7 @@
 [ext_resource type="Texture2D" uid="uid://c7p0457fja3bu" path="res://assets/animaciones/sad.png" id="28_0cp0l"]
 [ext_resource type="Texture2D" uid="uid://cl2781uxuhde4" path="res://assets/animaciones/antorcha.png" id="29_d2t1y"]
 [ext_resource type="Texture2D" uid="uid://c2p8lswb3ty0x" path="res://assets/animaciones/progreso2.png" id="30_f6a44"]
+[ext_resource type="Texture2D" uid="uid://bh2j52oqpddnl" path="res://assets/animaciones/sad_es.png" id="31_6iyjs"]
 [ext_resource type="Texture2D" uid="uid://c5qa1oq6ans48" path="res://assets/animaciones/ojos.png" id="31_wnkbs"]
 [ext_resource type="Texture2D" uid="uid://djdioa37nab8l" path="res://assets/animaciones/rana.png" id="32_f6a44"]
 [ext_resource type="Texture2D" uid="uid://brinhagks22hk" path="res://assets/animaciones/pie1.png" id="33_uypp3"]
@@ -767,6 +768,28 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7mmqq")
+}],
+"loop": 1,
+"name": &"sad",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4ftd"]
+atlas = ExtResource("31_6iyjs")
+region = Rect2(0, 0, 30, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arf1h"]
+atlas = ExtResource("31_6iyjs")
+region = Rect2(30, 0, 30, 14)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s0om5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x4ftd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_arf1h")
 }],
 "loop": 1,
 "name": &"sad",
@@ -1774,6 +1797,11 @@ texture = ExtResource("27_4lmeg")
 [node name="sad" type="AnimatedSprite2D" parent="RoomContainer/capa2" unique_id=1694313610]
 position = Vector2(-196, 443)
 sprite_frames = SubResource("SpriteFrames_kc8vt")
+animation = &"sad"
+
+[node name="sad_es" type="AnimatedSprite2D" parent="RoomContainer/capa2" unique_id=962169176]
+position = Vector2(-196, 443)
+sprite_frames = SubResource("SpriteFrames_s0om5")
 animation = &"sad"
 
 [node name="antorcha" type="AnimatedSprite2D" parent="RoomContainer/capa2" unique_id=1209416542]

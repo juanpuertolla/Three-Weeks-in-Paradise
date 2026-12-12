@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dprr1g183dggw"
-path="res://.godot/imported/marcador_spa.png-9e32687dbcc9449a31af825dbe0a3728.ctex"
+uid="uid://22xkv8np2no"
+path="res://.godot/imported/concha.png-014df447c074ceb18e60cbda4783ae02.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/marcador_spa.png"
-dest_files=["res://.godot/imported/marcador_spa.png-9e32687dbcc9449a31af825dbe0a3728.ctex"]
+source_file="res://assets/escritos_es/concha.png"
+dest_files=["res://.godot/imported/concha.png-014df447c074ceb18e60cbda4783ae02.ctex"]
 
 [params]
 
