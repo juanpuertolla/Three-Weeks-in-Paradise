@@ -1,7 +1,5 @@
 extends Node2D
 
-# Idioma provisional para pruebas: "en" o "es".
-const IDIOMA_PRUEBA := "es"
 @export var crt_rect: ColorRect
 const SCREEN_WIDTH := 256
 const SCREEN_HEIGHT := 192
@@ -585,7 +583,6 @@ func actualizar_bucle_jungla(delta: float) -> void:
 			jungla_en_pausa = true
 			jungla_pausa_timer = randf_range(0.25, 1.00)
 func _ready() -> void:
-	TranslationServer.set_locale(IDIOMA_PRUEBA)
 	crt_level_index = CRTConfig.crt_level_index
 	aplicar_nivel_crt()
 	crear_musica()
@@ -5450,10 +5447,10 @@ func mostrar_pantalla_final() -> void:
 	congratulations_2.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	congratulations_3 = Label.new()
 	congratulations_3.name = "Congratulations3"
-	congratulations_3.position = Vector2(164, 0) if IDIOMA_PRUEBA == "es" else Vector2(196, 0)
-	congratulations_3.size = Vector2(64, 24) if IDIOMA_PRUEBA == "es" else Vector2(52, 24)
+	congratulations_3.position = Vector2(164, 0) if TranslationServer.get_locale().begins_with("es") else Vector2(196, 0)
+	congratulations_3.size = Vector2(64, 24) if TranslationServer.get_locale().begins_with("es") else Vector2(52, 24)
 	congratulations_3.text = tr("WALLY_CONGRATULATIONS_3")
-	congratulations_3.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if IDIOMA_PRUEBA == "es" else HORIZONTAL_ALIGNMENT_LEFT
+	congratulations_3.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if TranslationServer.get_locale().begins_with("es") else HORIZONTAL_ALIGNMENT_LEFT
 	congratulations_3.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var fuente = load("res://assets/fonts/zx_spectrum-7_bold.ttf")
 	for texto in [congratulations_1, congratulations_2, congratulations_3]:
@@ -5469,7 +5466,7 @@ func mostrar_pantalla_final() -> void:
 	# YOU SOLVED
 	var solved_1 := Label.new()
 	solved_1.name = "Solved1"
-	solved_1.position = Vector2(15, 146) if IDIOMA_PRUEBA == "es" else Vector2(24, 146)
+	solved_1.position = Vector2(15, 146) if TranslationServer.get_locale().begins_with("es") else Vector2(24, 146)
 	solved_1.size = Vector2(136, 24)
 	solved_1.text = tr("WALLY_SOLVED_1")
 	solved_1.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -5477,7 +5474,7 @@ func mostrar_pantalla_final() -> void:
 	# 100
 	var solved_2 := Label.new()
 	solved_2.name = "Solved2"
-	solved_2.position = Vector2(164, 146) if IDIOMA_PRUEBA == "es" else Vector2(160, 146)
+	solved_2.position = Vector2(164, 146) if TranslationServer.get_locale().begins_with("es") else Vector2(160, 146)
 	solved_2.size = Vector2(60, 24)
 	solved_2.text = "100"
 	solved_2.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -5485,7 +5482,7 @@ func mostrar_pantalla_final() -> void:
 	# %
 	var solved_3 := Label.new()
 	solved_3.name = "Solved3"
-	solved_3.position = Vector2(226, 146) if IDIOMA_PRUEBA == "es" else Vector2(222, 146)
+	solved_3.position = Vector2(226, 146) if TranslationServer.get_locale().begins_with("es") else Vector2(222, 146)
 	solved_3.size = Vector2(60, 24)
 	solved_3.text = "%"
 	solved_3.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -5741,7 +5738,7 @@ func mostrar_texto_entrada_tienda() -> void:
 		# Posición inicial de cada ciclo
 		entrada_tienda_label.position.x = 256.0
 		var tiempo := 0.0
-		var duracion := 6.1 if IDIOMA_PRUEBA == "es" else 4.1
+		var duracion := 6.1 if TranslationServer.get_locale().begins_with("es") else 4.1
 		# Velocidad constante hacia la izquierda
 		var velocidad := 150.0
 		while tiempo < duracion and entrada_tienda_animando:
