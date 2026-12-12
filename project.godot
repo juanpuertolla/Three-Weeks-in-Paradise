@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="ThreeWeeksInParadise"
-run/main_scene="res://main.tscn"
+run/main_scene="res://language_selector.tscn"
 config/features=PackedStringArray("4.7")
 run/max_fps=60
 
@@ -59,6 +59,42 @@ move_right={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194313,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
+
+[internationalization]
+
+locale/translation_remaps={
+"res://assets/backgrounds/pozo_eng.png": PackedStringArray("res://assets/backgrounds/pozo.png:es"),
+"res://assets/cartel_eng.png": PackedStringArray("res://assets/cartel.png:es"),
+"res://assets/cartel_tienda_eng.png": PackedStringArray("res://assets/cartel_tienda.png:es"),
+"res://assets/escritos/agujero.png": PackedStringArray("res://assets/escritos_es/agujero.png:es"),
+"res://assets/escritos/arcoflechas.png": PackedStringArray("res://assets/escritos_es/arcoflechas.png:es"),
+"res://assets/escritos/bolso_wilma.png": PackedStringArray("res://assets/escritos_es/bolso_wilma.png:es"),
+"res://assets/escritos/botella.png": PackedStringArray("res://assets/escritos_es/botella.png:es"),
+"res://assets/escritos/botella_llena.png": PackedStringArray("res://assets/escritos_es/botella_llena.png:es"),
+"res://assets/escritos/cenizas.png": PackedStringArray("res://assets/escritos_es/cenizas.png:es"),
+"res://assets/escritos/concha.png": PackedStringArray("res://assets/escritos_es/concha.png:es"),
+"res://assets/escritos/concha_llena.png": PackedStringArray("res://assets/escritos_es/concha_llena.png:es"),
+"res://assets/escritos/cubo.png": PackedStringArray("res://assets/escritos_es/cubo.png:es"),
+"res://assets/escritos/cubo_lleno.png": PackedStringArray("res://assets/escritos_es/cubo_lleno.png:es"),
+"res://assets/escritos/espinacas.png": PackedStringArray("res://assets/escritos_es/espinacas.png:es"),
+"res://assets/escritos/fuelle.png": PackedStringArray("res://assets/escritos_es/fuelle.png:es"),
+"res://assets/escritos/hacha.png": PackedStringArray("res://assets/escritos_es/hacha.png:es"),
+"res://assets/escritos/hacha_afilada.png": PackedStringArray("res://assets/escritos_es/hacha_afilada.png:es"),
+"res://assets/escritos/huevo.png": PackedStringArray("res://assets/escritos_es/huevo.png:es"),
+"res://assets/escritos/llave_esqueleto.png": PackedStringArray("res://assets/escritos_es/llave_esqueleto.png:es"),
+"res://assets/escritos/menta.png": PackedStringArray("res://assets/escritos_es/menta.png:es"),
+"res://assets/escritos/palos.png": PackedStringArray("res://assets/escritos_es/palos.png:es"),
+"res://assets/escritos/pecera.png": PackedStringArray("res://assets/escritos_es/pecera.png:es"),
+"res://assets/escritos/pincho.png": PackedStringArray("res://assets/escritos_es/pincho.png:es"),
+"res://assets/escritos/pinza.png": PackedStringArray("res://assets/escritos_es/pinza.png:es"),
+"res://assets/escritos/puding.png": PackedStringArray("res://assets/escritos_es/puding.png:es"),
+"res://assets/escritos/sacacorchos.png": PackedStringArray("res://assets/escritos_es/sacacorchos.png:es"),
+"res://assets/escritos/sandalias.png": PackedStringArray("res://assets/escritos_es/sandalias.png:es"),
+"res://assets/marcador.png": PackedStringArray("res://assets/marcador_es.png:es"),
+"res://assets/menu.png": PackedStringArray("res://assets/menu_es.png:es"),
+"res://assets/menu_movil.png": PackedStringArray("res://assets/menu_movil_es.png:es")
+}
+locale/translations=PackedStringArray("res://translations/messages.en.translation", "res://translations/messages.es.translation")
 
 [rendering]
 

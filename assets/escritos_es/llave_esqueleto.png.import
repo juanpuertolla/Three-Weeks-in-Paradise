@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://blrikfd6ki48b"
-path="res://.godot/imported/menu_movil_spa.png-b467afc9ab16847855adb62563501756.ctex"
+uid="uid://dirwllgyb5qtm"
+path="res://.godot/imported/llave_esqueleto.png-6fd8633923d3460d2bee31c23e2e1c06.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/menu_movil_spa.png"
-dest_files=["res://.godot/imported/menu_movil_spa.png-b467afc9ab16847855adb62563501756.ctex"]
+source_file="res://assets/escritos_es/llave_esqueleto.png"
+dest_files=["res://.godot/imported/llave_esqueleto.png-6fd8633923d3460d2bee31c23e2e1c06.ctex"]
 
 [params]
 

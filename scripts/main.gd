@@ -1,4 +1,5 @@
 extends Node2D
+
 @export var crt_rect: ColorRect
 const SCREEN_WIDTH := 256
 const SCREEN_HEIGHT := 192
@@ -925,10 +926,11 @@ func create_room(room_id: int) -> void:
 	for room_name in room_ids:
 		if room_ids[room_name] == room_id:
 			if room_name == "bosque_frio" and menta_resuelta == true:
-				background_file = ("res://assets/backgrounds/bosque.png")
+				background_file = "res://assets/backgrounds/bosque.png"
+			elif room_name == "pozo":
+				background_file = "res://assets/backgrounds/pozo_eng.png"
 			else:
-				background_file = ("res://assets/backgrounds/" + room_name + ".png"
-				)
+				background_file = "res://assets/backgrounds/" + room_name + ".png"
 			break
 	var background := Sprite2D.new()
 	background.texture = load(background_file)
@@ -953,7 +955,9 @@ func create_room(room_id: int) -> void:
 	overlay_layer.add_child(marcador)
 	# OBJETOS SUPERPUESTOS Y PLATAFORMAS
 	var cocodrilo_original = capa2_layer.get_node_or_null("cocodrilo")
-	var sad_original = capa2_layer.get_node_or_null("sad")
+	var sad_original = capa2_layer.get_node_or_null(
+	"sad_es" if TranslationServer.get_locale().begins_with("es") else "sad"
+)
 	var vida_original = Sprite2D.new()
 	var can_original = capa2_layer.get_node_or_null("cangrejo_playa")
 	var arena_original = capa2_layer.get_node_or_null("arena")
@@ -1116,7 +1120,7 @@ func create_room(room_id: int) -> void:
 		liana2.position = Vector2(148,25)
 		overlay_layer.add_child(liana2)
 		var cartel := Sprite2D.new()
-		cartel.texture = load("res://assets/cartel.png")
+		cartel.texture = load("res://assets/cartel_eng.png")
 		cartel.position = Vector2(115.5,84.5)
 		overlay_layer.add_child(cartel)
 	if room_id == room_ids["choza"] && choza_sola_area_activa == true:
@@ -1188,7 +1192,7 @@ func create_room(room_id: int) -> void:
 				barrera.collision_mask = 0
 	if room_id == room_ids["entrada_tienda"]:
 		var cartel_tienda := Sprite2D.new()
-		cartel_tienda.texture = load("res://assets/cartel_tienda.png")
+		cartel_tienda.texture = load("res://assets/cartel_tienda_eng.png")
 		cartel_tienda.position = Vector2(80,76)
 		overlay_layer.add_child(cartel_tienda)
 	if room_id == room_ids["geiser"]:
@@ -1584,7 +1588,7 @@ func create_room_collisions(room_id: int) -> void:
 	if room_id == room_ids["hierba_alta"]:
 		create_enter_exit(Vector2(220, 114),Vector2(10, 10),room_ids["herreria"],"from_hierba_alta")
 		var cartel2 := Sprite2D.new()
-		cartel2.texture = load("res://assets/cartel.png")
+		cartel2.texture = load("res://assets/cartel_eng.png")
 		cartel2.position = Vector2(99.5,92.5)
 		overlay_layer.add_child(cartel2)
 		var hierba_alta := Sprite2D.new()
@@ -2691,7 +2695,7 @@ func create_room_collisions(room_id: int) -> void:
 				if  current_room_id == room_ids["wilma"]:
 					canibal_area_activa = false)
 		var cartel3 := Sprite2D.new()
-		cartel3.texture = load("res://assets/cartel.png")
+		cartel3.texture = load("res://assets/cartel_eng.png")
 		cartel3.position = Vector2(35.5,84.5)
 		overlay_layer.add_child(cartel3)
 		wilma1 = Sprite2D.new()
@@ -5165,21 +5169,7 @@ func mostrar_game_over() -> void:
 	textos_layer.visible = false
 	if progreso != null:
 		progreso.visible = false
-	texto_game_over.text = (
-		"[center]"
-		+ "[color=#FFFFFF]DEAD-E-POOS![/color]\n"
-		+ "\n"
-		+ "[color=#00FF00]WITH YOUR HELP[/color]\n"
-		+ "[color=#00FF00]THE NATIVES WILL[/color]\n"
-		+ "[color=#00FF00]HAVE A BIG FEAST[/color]\n"
-		+ "[color=#00FF00]TONIGHT-[/color]\n"
-		+ "\n"
-		+ "[color=#FFFF00]WILMA & HERBERT![/color]\n"
-		+ "[color=#00FFFF]YOU SOLVED [/color]"
-		+ "[color=#FFFFFF]%03d%%[/color]"
-		% porcentaje_progreso
-		+ "[/center]"
-	)
+	texto_game_over.text = tr("WALLY_GAME_OVER").replace("\\n", "\n") % porcentaje_progreso
 	fondo_game_over.visible = true
 	texto_game_over.visible = true
 # GUARDAR PARTIDA
@@ -5445,22 +5435,22 @@ func mostrar_pantalla_final() -> void:
 	congratulations_1.name = "Congratulations1"
 	congratulations_1.position = Vector2(0, 0)
 	congratulations_1.size = Vector2(102, 24)
-	congratulations_1.text = "CONGRA"
+	congratulations_1.text = tr("WALLY_CONGRATULATIONS_1")
 	congratulations_1.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	congratulations_1.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	congratulations_2 = Label.new()
 	congratulations_2.name = "Congratulations2"
 	congratulations_2.position = Vector2(101, 0)
 	congratulations_2.size = Vector2(102, 24)
-	congratulations_2.text = "TULATI"
+	congratulations_2.text = tr("WALLY_CONGRATULATIONS_2")
 	congratulations_2.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	congratulations_2.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	congratulations_3 = Label.new()
 	congratulations_3.name = "Congratulations3"
-	congratulations_3.position = Vector2(196, 0)
-	congratulations_3.size = Vector2(52, 24)
-	congratulations_3.text = "ONS!"
-	congratulations_3.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	congratulations_3.position = Vector2(164, 0) if TranslationServer.get_locale().begins_with("es") else Vector2(196, 0)
+	congratulations_3.size = Vector2(64, 24) if TranslationServer.get_locale().begins_with("es") else Vector2(52, 24)
+	congratulations_3.text = tr("WALLY_CONGRATULATIONS_3")
+	congratulations_3.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if TranslationServer.get_locale().begins_with("es") else HORIZONTAL_ALIGNMENT_LEFT
 	congratulations_3.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var fuente = load("res://assets/fonts/zx_spectrum-7_bold.ttf")
 	for texto in [congratulations_1, congratulations_2, congratulations_3]:
@@ -5476,15 +5466,15 @@ func mostrar_pantalla_final() -> void:
 	# YOU SOLVED
 	var solved_1 := Label.new()
 	solved_1.name = "Solved1"
-	solved_1.position = Vector2(24, 146)
+	solved_1.position = Vector2(15, 146) if TranslationServer.get_locale().begins_with("es") else Vector2(24, 146)
 	solved_1.size = Vector2(136, 24)
-	solved_1.text = "YOU SOLVED   "
+	solved_1.text = tr("WALLY_SOLVED_1")
 	solved_1.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	solved_1.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	# 100
 	var solved_2 := Label.new()
 	solved_2.name = "Solved2"
-	solved_2.position = Vector2(160, 146)
+	solved_2.position = Vector2(164, 146) if TranslationServer.get_locale().begins_with("es") else Vector2(160, 146)
 	solved_2.size = Vector2(60, 24)
 	solved_2.text = "100"
 	solved_2.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -5492,7 +5482,7 @@ func mostrar_pantalla_final() -> void:
 	# %
 	var solved_3 := Label.new()
 	solved_3.name = "Solved3"
-	solved_3.position = Vector2(222, 146)
+	solved_3.position = Vector2(226, 146) if TranslationServer.get_locale().begins_with("es") else Vector2(222, 146)
 	solved_3.size = Vector2(60, 24)
 	solved_3.text = "%"
 	solved_3.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -5625,7 +5615,7 @@ func mostrar_texto_choza() -> void:
 	ribbit_label.name = "Ribbit"
 	ribbit_label.position = Vector2(224, 160)
 	ribbit_label.size = Vector2(100, 24)
-	ribbit_label.text = "RIBBIT!"
+	ribbit_label.text = tr("WALLY_RIBBIT")
 	ribbit_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	ribbit_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var fuente_ribbit = load("res://assets/fonts/zx_spectrum-7_bold.ttf")
@@ -5678,7 +5668,7 @@ func mostrar_texto_wilma() -> void:
 	wilma_label.name = "Wilma"
 	wilma_label.position = Vector2(224, 160)
 	wilma_label.size = Vector2(100, 24)
-	wilma_label.text = "WALLY HELP IT'S ME WILMA!!!"
+	wilma_label.text = tr("WALLY_WILMA")
 	wilma_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	wilma_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var fuente_wilma = load("res://assets/fonts/zx_spectrum-7_bold.ttf")
@@ -5730,7 +5720,7 @@ func mostrar_texto_entrada_tienda() -> void:
 	entrada_tienda_label.name = "EntradaTienda"
 	entrada_tienda_label.position = Vector2(224, 160)
 	entrada_tienda_label.size = Vector2(100, 24)
-	entrada_tienda_label.text = "FINDERS KEEPERS?"
+	entrada_tienda_label.text = tr("WALLY_ENTRADA_TIENDA")
 	entrada_tienda_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	entrada_tienda_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var fuente_entrada_tienda = load("res://assets/fonts/zx_spectrum-7_bold.ttf")
@@ -5748,7 +5738,7 @@ func mostrar_texto_entrada_tienda() -> void:
 		# Posición inicial de cada ciclo
 		entrada_tienda_label.position.x = 256.0
 		var tiempo := 0.0
-		var duracion := 4.1
+		var duracion := 6.1 if TranslationServer.get_locale().begins_with("es") else 4.1
 		# Velocidad constante hacia la izquierda
 		var velocidad := 150.0
 		while tiempo < duracion and entrada_tienda_animando:
@@ -5782,7 +5772,7 @@ func mostrar_texto_coche() -> void:
 	coche_label.name = "Coche"
 	coche_label.position = Vector2(224, 160)
 	coche_label.size = Vector2(100, 24)
-	coche_label.text = "YOU'VE GOT TO BE A SHARP COOKIE TO UNDERSTAND THIS CLUE"
+	coche_label.text = tr("WALLY_COCHE")
 	coche_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	coche_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var fuente_coche = load("res://assets/fonts/zx_spectrum-7_bold.ttf")
@@ -5834,7 +5824,7 @@ func mostrar_texto_cocodrilo() -> void:
 	cocodrilo_label.name = "Cocodrilo"
 	cocodrilo_label.position = Vector2(224, 160)
 	cocodrilo_label.size = Vector2(100, 24)
-	cocodrilo_label.text = "I'VE GOT A LOVELY BUNCH OF COCONUTS!     WHAT?"
+	cocodrilo_label.text = tr("WALLY_COCODRILO")
 	cocodrilo_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	cocodrilo_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var fuente_cocodrilo = load("res://assets/fonts/zx_spectrum-7_bold.ttf")
@@ -5892,7 +5882,7 @@ func mostrar_texto_herbert() -> void:
 	herbert_label.name = "Herbert"
 	herbert_label.position = Vector2(224, 160)
 	herbert_label.size = Vector2(100, 24)
-	herbert_label.text = "DAD!"
+	herbert_label.text = tr("WALLY_HERBERT")
 	herbert_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	herbert_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var fuente_herbert = load("res://assets/fonts/zx_spectrum-7_bold.ttf")
@@ -5944,7 +5934,7 @@ func mostrar_texto_cueva() -> void:
 	cueva_label.name = "Cueva"
 	cueva_label.position = Vector2(224, 160)
 	cueva_label.size = Vector2(100, 24)
-	cueva_label.text = "WHERE IS PETE?"
+	cueva_label.text = tr("WALLY_CUEVA")
 	cueva_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	cueva_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var fuente_cueva = load("res://assets/fonts/zx_spectrum-7_bold.ttf")
@@ -6006,7 +5996,7 @@ func mostrar_texto_bosque_frio() -> void:
 	bosque_frio_label.name = "BosqueFrio"
 	bosque_frio_label.position = Vector2(224, 160)
 	bosque_frio_label.size = Vector2(100, 24)
-	bosque_frio_label.text = "BURRRR IT'S FREEZING!!!"
+	bosque_frio_label.text = tr("WALLY_BOSQUE_FRIO")
 	bosque_frio_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	bosque_frio_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var fuente_bosque_frio = load("res://assets/fonts/zx_spectrum-7_bold.ttf")
@@ -6064,7 +6054,7 @@ func mostrar_texto_pavo() -> void:
 	pavo_label.name = "Pavo"
 	pavo_label.position = Vector2(224, 160)
 	pavo_label.size = Vector2(100, 24)
-	pavo_label.text = "AAAAHHHHH!!!"
+	pavo_label.text = tr("WALLY_PAVO")
 	pavo_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	pavo_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var fuente_pavo = load("res://assets/fonts/zx_spectrum-7_bold.ttf")
@@ -6121,7 +6111,7 @@ func mostrar_texto_cangrejo() -> void:
 	cangrejo_label.name = "Cangrejo"
 	cangrejo_label.position = Vector2(224, 160)
 	cangrejo_label.size = Vector2(100, 24)
-	cangrejo_label.text = "AAAAHHHHH!!!"
+	cangrejo_label.text = tr("WALLY_CANGREJO")
 	cangrejo_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	cangrejo_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var fuente_cangrejo = load("res://assets/fonts/zx_spectrum-7_bold.ttf")
